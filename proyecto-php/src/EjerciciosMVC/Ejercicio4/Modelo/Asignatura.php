@@ -83,6 +83,29 @@ class Asignatura{
             return false;
         }
     }
+
+
+    public static function contarAsignaturas() {
+        $conexion = EscuelaDB::connectDB();
+        $total = (int) $conexion->query("SELECT COUNT(*) FROM asignatura")->fetchColumn();
+        $conexion = null;
+        return $total;
+    }
+
+    public static function getAlumnoPaginados($inicio, $porPagina) {
+        $conexion = EscuelaDB::connectDB();
+        $seleccion = "SELECT codigo, nombre FROM asignatura ORDER BY id LIMIT :inicio, :porPagina";
+        $consulta = $conexion->prepare($seleccion);
+        $consulta->bindValue(':inicio', (int)$inicio, PDO::PARAM_INT);
+        $consulta->bindValue(':porPagina', (int)$porPagina, PDO::PARAM_INT);
+        $consulta->execute();
+        $asignaturas = [];
+        while ($registro = $consulta->fetchObject()) {
+            $asignaturas[] = new Asignatura($registro->codigo, $registro->nombre);
+        }
+        $conexion = null;
+        return $asignaturas;
+    }
 }
 
 ?>

@@ -79,7 +79,7 @@ class Alumno{
 
     public function update() {
         $conexion = EscuelaDB::connectDB();
-        $actualiza = "UPDATE alumno SET nombre='$this->nombre', apellidos='$this->apellidos',curso='$this->curso',
+        $actualiza = "UPDATE alumno SET nombre='$this->nombre', apellidos='$this->apellidos',curso='$this->curso'
         WHERE matricula='$this->matricula'";
         $conexion->exec($actualiza);
         $conexion=null;
@@ -110,6 +110,28 @@ class Alumno{
             $conexion=null;
             return false;
         }
+    }
+
+    public static function contarAlumnos() {
+        $conexion = EscuelaDB::connectDB();
+        $total = (int) $conexion->query("SELECT COUNT(*) FROM alumno")->fetchColumn();
+        $conexion = null;
+        return $total;
+    }
+
+    public static function getAlumnoPaginados($inicio, $porPagina) {
+        $conexion = EscuelaDB::connectDB();
+        $seleccion = "SELECT matricula, nombre, apellidos, curso FROM alumno LIMIT :inicio, :porPagina";
+        $consulta = $conexion->prepare($seleccion);
+        $consulta->bindValue(':inicio', (int)$inicio, PDO::PARAM_INT);
+        $consulta->bindValue(':porPagina', (int)$porPagina, PDO::PARAM_INT);
+        $consulta->execute();
+        $alumnos = [];
+        while ($registro = $consulta->fetchObject()) {
+            $alumnos[] = new Alumno($registro->matricula, $registro->nombre, $registro->apellidos, $registro->curso);
+        }
+        $conexion = null;
+        return $alumnos;
     }
 }
 

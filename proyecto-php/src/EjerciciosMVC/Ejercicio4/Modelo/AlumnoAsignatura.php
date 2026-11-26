@@ -18,9 +18,15 @@ class AlumnoAsignatura{
 
     public function AsignaturasDisponibles(){
         $conexion = EscuelaDB::connectDB();
-        $seleccion = "SELECT a.codigo, a.nombre FROM matricula_asignatura m LEFT JOIN asignatura a 
-        ON m.codigo=a.codigo  
-        WHERE m.codigo is null";
+        $consulta = "SELECT a.codigo, a.nombre FROM asignatura a LEFT JOIN matricula_asignatura m ON a.codigo = m.codigo 
+        WHERE m.codigo IS NULL";
+        $consulta = $conexion->query($consulta);
+        $asignaturas = [];
+         while ($registro = $consulta->fetchObject()) {
+            $asignaturas[] = new Asignatura($registro->codigo, $registro->nombre);
+        }
+        $conexion = null;
+        return $asignaturas;
     }
 
 }
