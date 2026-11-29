@@ -24,5 +24,5 @@ Borrarlo en el caso de que exista
 docker exec mysql_db mysql -u root -proot -e "DROP DATABASE IF EXISTS banco;"
 
 Comprobar que se ha creado correctamente
-docker exec -i mysql_db mysql -u root -proot -e "USE naco; SHOW TABLES; SELECT * FROM cliente;"
+docker exec -i mysql_db mysql -u root -proot -e "USE banco; SHOW TABLES; SELECT * FROM cliente;"
 */
