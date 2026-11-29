@@ -107,7 +107,30 @@ if ($tipoMovimiento != "") {
     $articuloMovimiento = $resultadoMovimiento->fetch_assoc();
 }
 
-$resultado = $conexion->query("SELECT * FROM articulo");
+
+// PAGINACIÓN
+$registrosPorPagina = 5;
+
+// Obtener la página actual
+$pagina = isset($_GET['pagina']) ? (int)$_GET['pagina'] : 1;
+
+if ($pagina < 1) {
+    $pagina = 1;
+}
+
+// Calcular desde qué registro empezar
+$inicio = ($pagina - 1) * $registrosPorPagina;
+
+// Contar todos los articulos
+$totalArticulo = $conexion->query("SELECT COUNT(*) AS total FROM articulo");
+$total = $totalArticulo->fetch_assoc()['total'];
+
+// Calcular el número total de páginas
+$totalPaginas = ceil($total / $registrosPorPagina);
+
+// Obtener los articulos de la página actual
+$resultado = $conexion->query("SELECT * FROM articulo LIMIT $inicio, $registrosPorPagina");
+
 
 ?>
 
@@ -254,6 +277,35 @@ $resultado = $conexion->query("SELECT * FROM articulo");
         </tr>
 
     </table>
+     <!-- BOTONES DE PAGINACIÓN -->
+
+    <?php if ($pagina > 1) { ?>
+
+        <a href="index.php?pagina=<?php echo $pagina - 1; ?>">
+            <button>Anterior</button>
+        </a>
+
+    <?php } ?>
+
+
+    <?php for ($i = 1; $i <= $totalPaginas; $i++) { ?>
+
+        <a href="index.php?pagina=<?php echo $i; ?>">
+            <button <?php echo ($pagina == $i) ? 'style="background-color: yellow;"' : ''; ?>>
+                <?php echo $i; ?>
+            </button>
+        </a>
+
+    <?php } ?>
+
+
+    <?php if ($pagina < $totalPaginas) { ?>
+
+        <a href="index.php?pagina=<?php echo $pagina + 1; ?>">
+            <button>Siguiente</button>
+        </a>
+
+    <?php } ?>
 
     <?php if ($articuloMovimiento) { ?>
 
