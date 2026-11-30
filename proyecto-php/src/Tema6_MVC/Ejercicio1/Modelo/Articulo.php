@@ -119,7 +119,7 @@ class Articulo{
         return $total;
     }
 
-        public static function getArticuloPaginados($inicio, $porPagina) {
+    public static function getArticuloPaginados($inicio, $porPagina) {
         $conexion = BlogDB::connectDB();
         $seleccion = "SELECT id, titulo, fecha_publicacion, contenido FROM articulo ORDER BY id LIMIT :inicio, :porPagina";
         $consulta = $conexion->prepare($seleccion);
