@@ -1,19 +1,7 @@
 <?php
-// CORREGIDO: ruta al modelo (antes 'Articulo.php' no se encontraba desde esta carpeta)
 require_once __DIR__ . '/../Modelo/Articulo.php';
 
 $error = '';
-$porPagina = 5;
-$pagina = (int)($_POST['pagina'] ?? $_GET['pagina'] ?? 1);
-if ($pagina < 1) {
-    $pagina = 1;
-}
-$total = Articulo::contarArticulos();
-$totalPaginas = max(1, (int)ceil($total / $porPagina));
-if ($pagina > $totalPaginas) {
-    $pagina = $totalPaginas;
-}
-$inicio = ($pagina - 1) * $porPagina;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -45,12 +33,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($error === '') {
-        header('Location: controlador.php?pagina=' . $pagina);
+        header('Location: controlador.php');
         exit;
     }
 }
 
-$articulos = Articulo::getArticuloPaginados($inicio, $porPagina);
+// Asegúrate de que este método exista en tu modelo Articulo.php (ej. getArticulos() o getAll())
+$articulos = Articulo::getArticulos();
 
 $editar = null;
 if (isset($_GET['identificador'])) {

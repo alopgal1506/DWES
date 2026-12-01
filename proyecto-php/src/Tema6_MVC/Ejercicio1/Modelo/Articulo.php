@@ -112,27 +112,5 @@ class Articulo{
         }
     }
 
-    public static function contarArticulos() {
-        $conexion = BlogDB::connectDB();
-        $total = (int) $conexion->query("SELECT COUNT(*) FROM articulo")->fetchColumn();
-        $conexion = null;
-        return $total;
-    }
-
-    public static function getArticuloPaginados($inicio, $porPagina) {
-        $conexion = BlogDB::connectDB();
-        $seleccion = "SELECT id, titulo, fecha_publicacion, contenido FROM articulo ORDER BY id LIMIT :inicio, :porPagina";
-        $consulta = $conexion->prepare($seleccion);
-        $consulta->bindValue(':inicio', (int)$inicio, PDO::PARAM_INT);
-        $consulta->bindValue(':porPagina', (int)$porPagina, PDO::PARAM_INT);
-        $consulta->execute();
-        $articulos = [];
-        while ($registro = $consulta->fetchObject()) {
-            $articulos[] = new Articulo($registro->titulo, $registro->contenido, $registro->id, $registro->fecha_publicacion);
-        }
-        $conexion = null;
-        return $articulos;
-    }
-
 }
 ?>

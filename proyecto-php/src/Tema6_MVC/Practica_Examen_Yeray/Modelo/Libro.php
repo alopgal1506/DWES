@@ -133,28 +133,4 @@ class Libro
             return false;
         }
     }
-
-    public static function contarLibro() {
-        $conexion = BibliotecaDB::connectDB();
-        $total = (int) $conexion->query("SELECT COUNT(*) FROM libro")->fetchColumn();
-        $conexion = null;
-        return $total;
-    }
-
-     public static function getLibroPaginados($inicio, $porPagina) {
-        $conexion = BibliotecaDB::connectDB();
-        $seleccion = "SELECT id, titulo, autor, editorial, anio FROM libro ORDER BY id LIMIT :inicio, :porPagina";
-        $consulta = $conexion->prepare($seleccion);
-        $consulta->bindValue(':inicio', (int)$inicio, PDO::PARAM_INT);
-        $consulta->bindValue(':porPagina', (int)$porPagina, PDO::PARAM_INT);
-        $consulta->execute();
-        $libros = [];
-        while ($registro = $consulta->fetchObject()) {
-            $libros[] = new Libro($registro->titulo, $registro->autor, $registro->editorial, $registro->id, $registro->anio);
-        }
-        $conexion = null;
-        return $libros;
-    }
-
-
 }

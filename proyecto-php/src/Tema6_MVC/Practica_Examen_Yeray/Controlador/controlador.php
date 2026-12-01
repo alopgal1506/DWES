@@ -2,17 +2,6 @@
 require_once __DIR__ . '/../Modelo/Libro.php';
 
 $error = '';
-$porPagina = 5;
-$pagina = (int)($_POST['pagina'] ?? $_GET['pagina'] ?? 1);
-if ($pagina < 1) {
-    $pagina = 1;
-}
-$total = Libro::contarLibro();
-$totalPaginas = max(1, (int)ceil($total / $porPagina));
-if ($pagina > $totalPaginas) {
-    $pagina = $totalPaginas;
-}
-$inicio = ($pagina - 1) * $porPagina;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -45,12 +34,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
     if ($error === '') {
-        header('Location: controlador.php?pagina=' . $pagina);
+        header('Location: controlador.php');
         exit;
     }
 }
 
-$libros = Libro::getLibroPaginados($inicio, $porPagina);
+$libros = Libro::getLibro();
 
 $editar = null;
 if (isset($_GET['id'])) {
