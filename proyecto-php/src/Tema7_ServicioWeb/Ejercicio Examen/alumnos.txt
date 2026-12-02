@@ -1,0 +1,4 @@
+Javier,7.5,DWES,A
+Lucia,9,DWEC,B
+Pablo,4.5,DWES,B
+Marta,6,DIW,A
